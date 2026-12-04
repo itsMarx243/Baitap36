@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ bài tập - Nguyễn Anh Quân (241A010098)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 14px 30px -10px rgba(15, 23, 42, 0.12);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 140%);
+            color: #ffffff;
+            padding: 2.25rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .hero-title-group h1 {
+            font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-title-group p {
+            color: #cbd5e1;
+            font-size: 0.94rem;
+        }
+
+        .student-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .student-chip {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 0.65rem 1rem;
+            min-width: 165px;
+        }
+
+        .student-chip .chip-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #93c5fd;
+            font-weight: 700;
+        }
+
+        .student-chip .chip-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.7rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.55);
+        }
+
+        .nav-code {
+            font-weight: 700;
+        }
+
+        .nav-name {
+            opacity: 0.92;
+        }
+
+        .main-content {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 3.5rem;
+            flex: 1;
+        }
+
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-heading h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .section-heading span {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-badge {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.24rem 0.68rem;
+            border-radius: 999px;
+        }
+
+        .item-file {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .item-card h2 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: var(--text-primary);
+        }
+
+        .item-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            flex: 1;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .btn-open {
+            text-decoration: none;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.62rem 1rem;
+            border-radius: var(--radius-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.18s ease;
+        }
+
+        .btn-open:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            font-family: inherit;
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 0.62rem 0.9rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background-color 0.18s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        .qa-preview {
+            display: none;
+            margin-top: 2rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qa-preview.open {
+            display: block;
+        }
+
+        .qa-preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .qa-preview-header h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .qa-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
+        .qa-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.95rem 1.1rem;
+        }
+
+        .qa-card h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .qa-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            .student-chip {
+                flex: 1 1 140px;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="hero-inner">
+            <div class="hero-title-group">
+                <h1>Tổng Hợp Bài Tập Thực Hành Web</h1>
+                <p>Danh mục liên kết đến các bài tập 36, 34, 35, 35a, 35b và Câu hỏi 8</p>
+            </div>
+            <div class="student-meta" aria-label="Thông tin sinh viên">
+                <div class="student-chip">
+                    <span class="chip-label">Họ và tên</span>
+                    <span class="chip-value" id="studentName">Nguyễn Anh Quân</span>
+                </div>
+                <div class="student-chip">
+                    <span class="chip-label">Mã sinh viên</span>
+                    <span class="chip-value" id="studentId">241A010098</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="top-nav" aria-label="Menu bài tập">
+        <div class="nav-inner">
+            <a href="NguyenAnhQuan-241A010098-BaiTap36.html" class="nav-link" data-target="bt36">
+                <span class="nav-code">Bài tập 36</span>
+                <span class="nav-name">Mini Game Hứng Táo</span>
+            </a>
+            <a href="index34.html" class="nav-link" data-target="bt34">
+                <span class="nav-code">Bài tập 34</span>
+                <span class="nav-name">Danh sách sản phẩm</span>
+            </a>
+            <a href="index35.html" class="nav-link" data-target="bt35">
+                <span class="nav-code">Bài tập 35</span>
+                <span class="nav-name">Form đăng ký người dùng</span>
+            </a>
+            <a href="index35a.html" class="nav-link" data-target="bt35a">
+                <span class="nav-code">Bài tập 35a</span>
+                <span class="nav-name">Game lật thẻ tìm cặp</span>
+            </a>
+            <a href="index35b.html" class="nav-link" data-target="bt35b">
+                <span class="nav-code">Bài tập 35b</span>
+                <span class="nav-name">Đồng hồ đếm ngược</span>
+            </a>
+            <a href="NguyenAnhQuan-241A010098-CauHoi8.docx" class="nav-link" data-target="cauhoi8">
+                <span class="nav-code">Câu hỏi 8</span>
+                <span class="nav-name">Ôn tập kiến thức JavaScript</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="section-heading">
+            <h2>Danh sách kết quả bài tập</h2>
+            <span>Đặt cùng thư mục với các tệp bài tập đã gửi</span>
+        </div>
+
+        <section class="cards-grid" aria-label="Thẻ liên kết bài tập">
+            <article class="item-card" data-key="bt36">
+                <div class="item-top">
+                    <span class="item-badge">Bài tập 36</span>
+                    <span class="item-file">NguyenAnhQuan-241A010098-BaiTap36.html</span>
+                </div>
+                <h2>Mini Game Hứng Táo</h2>
+                <p>Mini game hứng táo rơi với khung 500x400px, điều khiển giỏ, tính điểm và mạng sống.</p>
+                <div class="item-actions">
+                    <a href="NguyenAnhQuan-241A010098-BaiTap36.html" class="btn-open">
+                        Mở Bài tập 36
+                    </a>
+                </div>
+            </article>
+            <article class="item-card" data-key="bt34">
+                <div class="item-top">
+                    <span class="item-badge">Bài tập 34</span>
+                    <span class="item-file">index34.html</span>
+                </div>
+                <h2>Danh sách sản phẩm</h2>
+                <p>Danh sách sản phẩm công nghệ bằng mảng JS, CSS Grid/Flexbox và tìm kiếm chống XSS.</p>
+                <div class="item-actions">
+                    <a href="index34.html" class="btn-open">
+                        Mở Bài tập 34
+                    </a>
+                </div>
+            </article>
+            <article class="item-card" data-key="bt35">
+                <div class="item-top">
+                    <span class="item-badge">Bài tập 35</span>
+                    <span class="item-file">index35.html</span>
+                </div>
+                <h2>Form đăng ký người dùng</h2>
+                <p>Form đăng ký có validate email/mật khẩu mạnh, băm SHA-256 và lưu LocalStorage.</p>
+                <div class="item-actions">
+                    <a href="index35.html" class="btn-open">
+                        Mở Bài tập 35
+                    </a>
+                </div>
+            </article>
+            <article class="item-card" data-key="bt35a">
+                <div class="item-top">
+                    <span class="item-badge">Bài tập 35a</span>
+                    <span class="item-file">index35a.html</span>
+                </div>
+                <h2>Game lật thẻ tìm cặp</h2>
+                <p>Game lật thẻ 4x4 (16 thẻ) với hiệu ứng CSS 3D flip, xáo trộn và đếm lượt lật.</p>
+                <div class="item-actions">
+                    <a href="index35a.html" class="btn-open">
+                        Mở Bài tập 35a
+                    </a>
+                </div>
+            </article>
+            <article class="item-card" data-key="bt35b">
+                <div class="item-top">
+                    <span class="item-badge">Bài tập 35b</span>
+                    <span class="item-file">index35b.html</span>
+                </div>
+                <h2>Đồng hồ đếm ngược</h2>
+                <p>Đồng hồ đếm ngược 10 phút (MM:SS), cảnh báo dưới 1 phút và modal khi hết giờ.</p>
+                <div class="item-actions">
+                    <a href="index35b.html" class="btn-open">
+                        Mở Bài tập 35b
+                    </a>
+                </div>
+            </article>
+            <article class="item-card" data-key="cauhoi8">
+                <div class="item-top">
+                    <span class="item-badge">Câu hỏi 8</span>
+                    <span class="item-file">NguyenAnhQuan-241A010098-CauHoi8.docx</span>
+                </div>
+                <h2>Ôn tập kiến thức JavaScript</h2>
+                <p>Tài liệu hỏi đáp nền tảng JavaScript (kiểu dữ liệu, var/let/const, event loop, delete).</p>
+                <div class="item-actions">
+                    <a href="NguyenAnhQuan-241A010098-CauHoi8.docx" class="btn-open" download>
+                        Tải / Mở tệp Câu hỏi 8
+                    </a>
+                    <button type="button" class="btn-secondary" id="toggleQaBtn">Xem nhanh nội dung</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="qa-preview" id="qaPreviewSection" aria-label="Xem nhanh nội dung Câu hỏi 8">
+            <div class="qa-preview-header">
+                <h2>Xem nhanh nội dung Câu hỏi 8</h2>
+                <button type="button" class="btn-secondary" id="closeQaBtn">Thu gọn</button>
+            </div>
+            <div class="qa-grid">
+                <article class="qa-card">
+                    <h3>1. JavaScript là gì? Dùng để làm gì trong thiết kế web?</h3>
+                    <p>Là ngôn ngữ lập trình chạy chủ yếu trên trình duyệt giúp trang web tương tác động. Dùng để xử lý sự kiện (click, nhập liệu, cuộn trang), thao tác DOM đổi nội dung/CSS không cần tải lại trang, kiểm tra dữ liệu form và tải dữ liệu bất đồng bộ.</p>
+                </article>
+                <article class="qa-card">
+                    <h3>2. Các kiểu dữ liệu chính trong JavaScript</h3>
+                    <p>Nguyên thủy: Number, String, Boolean, Undefined, Null, BigInt, Symbol. Tham chiếu (Object): Object, Array, Function, Date...</p>
+                </article>
+                <article class="qa-card">
+                    <h3>3. Khác biệt giữa var, let và const</h3>
+                    <p>var: Phạm vi hàm/toàn cục, được khai báo lại và gán lại, hoisting khởi tạo undefined. let: Phạm vi khối ({}), gán lại được nhưng không khai báo lại cùng phạm vi. const: Phạm vi khối ({}), bắt buộc gán giá trị ban đầu, không gán lại hay khai báo lại được (nếu là Object/Array thì vẫn sửa được nội dung bên trong).</p>
+                </article>
+                <article class="qa-card">
+                    <h3>4. JavaScript có phải đơn luồng không? Giải thích ngắn gọn</h3>
+                    <p>Có. JS chỉ có một luồng thực thi chính (Call Stack) chạy từng câu lệnh tại một thời điểm. Tác vụ chậm (hẹn giờ, gọi mạng) được đẩy cho môi trường (như Web APIs) xử lý nền rồi qua hàng đợi để Event Loop đưa lại vào Call Stack khi rảnh, giúp không bị nghẽn luồng chính.</p>
+                </article>
+                <article class="qa-card">
+                    <h3>5. Toán tử delete có tác dụng gì?</h3>
+                    <p>Dùng để xóa một thuộc tính của một object (trả về true nếu xóa thành công). Không xóa được biến var/let/const; nếu dùng trên mảng (Array) sẽ tạo ô trống (empty) và không làm giảm length (nên dùng splice(), pop(), filter() cho mảng).</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Nguyễn Anh Quân • MSSV: 241A010098 • Lưu trữ bài tập HTML/CSS/JavaScript
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const navLinks = document.querySelectorAll(".nav-link");
+            const qaSection = document.getElementById("qaPreviewSection");
+            const toggleQaBtn = document.getElementById("toggleQaBtn");
+            const closeQaBtn = document.getElementById("closeQaBtn");
+
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    navLinks.forEach((item) => item.classList.remove("active"));
+                    link.classList.add("active");
+                });
+            });
+
+            if (toggleQaBtn && qaSection) {
+                toggleQaBtn.addEventListener("click", () => {
+                    qaSection.classList.toggle("open");
+                    if (qaSection.classList.contains("open")) {
+                        qaSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                });
+            }
+
+            if (closeQaBtn && qaSection) {
+                closeQaBtn.addEventListener("click", () => {
+                    qaSection.classList.remove("open");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
